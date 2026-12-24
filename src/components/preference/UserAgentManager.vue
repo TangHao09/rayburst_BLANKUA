@@ -79,9 +79,7 @@ const canDeleteSelected = computed(() =>
 const profileNameInvalid = computed(
   () => manager.validationRequested.value && !manager.selectedProfile.value?.name.trim(),
 )
-const profileValueInvalid = computed(
-  () => manager.validationRequested.value && !manager.selectedProfile.value?.value.trim(),
-)
+const profileValueInvalid = computed(() => false)
 const ruleHostInvalid = computed(
   () =>
     manager.validationRequested.value && !isValidUserAgentHostPattern(manager.selectedRule.value?.hostPattern ?? ''),
