@@ -135,7 +135,7 @@ export function useUserAgentManager() {
     for (const profile of profiles.value) {
       const name = profile.name.trim()
       const value = sanitizeHeaderValue(profile.value)
-      if (!name || !value) {
+      if (!name) {
         selectProfile(profile.id)
         return { kind: 'profile', id: profile.id }
       }
