@@ -188,6 +188,10 @@ pub(crate) fn build_runtime_config(
             let Some(value) = scalar_string(value) else {
                 continue;
             };
+            if key == "user-agent" && value.is_empty() {
+                insert_option(&mut options, "header", "User-Agent:")?;
+                continue;
+            }
             if value.is_empty() && !preserves_empty_value(key) {
                 continue;
             }
