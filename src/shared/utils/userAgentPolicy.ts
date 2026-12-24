@@ -83,7 +83,7 @@ export function normalizeUserAgentProfiles(value: unknown): UserAgentProfile[] {
     const id = normalizeId(record.id)
     const name = normalizeName(record.name)
     const userAgent = sanitizeSingleHeaderValue(typeof record.value === 'string' ? record.value : '')
-    if (!id || !name || !userAgent || seen.has(id)) continue
+    if (!id || !name || seen.has(id)) continue
 
     seen.add(id)
     result.push({
