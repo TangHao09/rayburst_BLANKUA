@@ -128,7 +128,7 @@ async function buildTorrentTaskOptions(
  * Pure function — no side effects, fully testable.
  */
 export function buildEngineOptions(form: AddTaskForm, context?: ExternalDownloadContext): Aria2EngineOptions {
-  const resolvedUserAgent = resolveUserAgentFromContext({
+  const resolved = resolveUserAgentFromContext({
     formUserAgent: form.userAgent,
     context,
     url: context?.url ?? form.uris,
@@ -136,9 +136,9 @@ export function buildEngineOptions(form: AddTaskForm, context?: ExternalDownload
     defaultUserAgent: form.defaultUserAgent,
     profiles: form.userAgentProfiles ?? [],
     rules: form.userAgentRules ?? [],
-  }).userAgent
+  })
   const headers = {
-    userAgent: sanitizeSingleHeaderValue(resolvedUserAgent),
+    userAgent: sanitizeSingleHeaderValue(resolved.userAgent),
     referer: sanitizeSingleHeaderValue(context?.referer ?? form.referer),
     cookie: sanitizeSingleHeaderValue(context?.cookie ?? form.cookie),
     authorization: sanitizeSingleHeaderValue(form.authorization),
@@ -164,6 +164,7 @@ export function buildEngineOptions(form: AddTaskForm, context?: ExternalDownload
   const headerLines: string[] = browserHeaders.map((header) => `${header.name}: ${header.value}`)
   if (headers.cookie) headerLines.push(`Cookie: ${headers.cookie}`)
   if (headers.authorization) headerLines.push(`Authorization: ${headers.authorization}`)
+  if (!headers.userAgent && resolved.source === 'rule') headerLines.push('User-Agent:')
   if (headerLines.length > 0) options.header = headerLines
 
   const httpAuthUsername = sanitizeHttpHeaderOptions({ authorization: form.httpAuthUsername }).authorization ?? ''
